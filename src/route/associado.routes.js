@@ -1,8 +1,10 @@
 const express = require('express');
-
 const router = express.Router();
 
 const associadoController = require('../controller/associado.controller');
+const { autenticar, autorizarAdmin } = require('../middleware/auth.middleware');
+
+router.use(autenticar, autorizarAdmin);
 
 // Criar associado
 router.post('/', (req, res) =>

@@ -1,10 +1,10 @@
-
 const express = require('express');
 const cors = require('cors');
 
 const app = express();
 
 const inscricaoRoutes = require('./route/inscricao.routes');
+const associadoRoutes = require('./route/associado.routes');
 
 app.use(cors());
 app.use(express.json());
@@ -16,6 +16,9 @@ app.get('/', (req, res) => {
         versao: '1.0.0'
     });
 });
+
+// Rotas de associados
+app.use('/associados', associadoRoutes);
 
 // Rotas de inscrições
 app.use('/inscricoes', inscricaoRoutes);

@@ -5,6 +5,7 @@ const cors = require('cors');
 const app = express();
 
 const inscricaoRoutes = require('./route/inscricao.routes');
+const eventoRoutes = require('./route/evento.routes');
 
 app.use(cors());
 app.use(express.json());
@@ -19,5 +20,8 @@ app.get('/', (req, res) => {
 
 // Rotas de inscrições
 app.use('/inscricoes', inscricaoRoutes);
+
+// Rotas de eventos
+app.use('/eventos', eventoRoutes);
 
 module.exports = app;

@@ -65,7 +65,7 @@ class InscricaoController {
             });
 
         } catch (error) {
-            const status = error.message === 'InscriÃ§Ã£o nÃ£o encontrada.' ? 404 : 400;
+            const status = error.message === 'Inscrição não encontrada.' ? 404 : 400;
 
             return res.status(status).json({
                 mensagem: error.message
@@ -74,23 +74,23 @@ class InscricaoController {
     }
 
     // DELETE - Cancelar
-    async cancelar(req, res) {
-        try {
-            const inscricao = await inscricaoService.cancelar(req.params.id);
+async cancelar(req, res) {
+    try {
+        const inscricao = await inscricaoService.cancelar(req.params.id);
 
-            return res.status(200).json({
-                mensagem: 'InscriÃ§Ã£o cancelada com sucesso!',
-                dados: inscricao
-            });
+        return res.status(200).json({
+            mensagem: 'Inscrição cancelada com sucesso!',
+            dados: inscricao
+        });
 
-        } catch (error) {
-            const status = error.message === 'InscriÃ§Ã£o nÃ£o encontrada.' ? 404 : 400;
+    } catch (error) {
+        const status = error.message === 'Inscrição não encontrada.' ? 404 : 400;
 
-            return res.status(status).json({
-                mensagem: error.message
-            });
-        }
+        return res.status(status).json({
+            mensagem: error.message
+        });
     }
+}
 }
 
 module.exports = new InscricaoController();

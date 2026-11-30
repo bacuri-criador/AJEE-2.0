@@ -89,83 +89,101 @@ class InscricaoService {
 
     // READ - Buscar inscrição por ID
     async buscarPorId(id) {
-        const inscricao = await prisma.inscricao.findUnique({
-            where: { id: Number(id) },
-            include: {
-                associado: {
-                    include: { pessoa: true }
-                },
-                evento: true,
-                pagamento: true,
-                certificado: true
-            }
-        });
+    const numeroId = Number(id);
 
-        if (!inscricao) {
-            throw new Error('Inscrição não encontrada.');
-        }
-
-        return inscricao;
+    if (!Number.isInteger(numeroId) || numeroId <= 0) {
+        throw new Error('ID da inscrição inválido.');
     }
+
+    const inscricao = await prisma.inscricao.findUnique({
+        where: { id: numeroId },
+        include: {
+            associado: {
+                include: { pessoa: true }
+            },
+            evento: true,
+            pagamento: true,
+            certificado: true
+        }
+    });
+
+    if (!inscricao) {
+        throw new Error('Inscrição não encontrada.');
+    }
+
+    return inscricao;
+}
 
     // UPDATE - Atualizar status
     async atualizar(id, dados) {
-        const inscricao = await prisma.inscricao.findUnique({
-            where: { id: Number(id) }
-        });
+    const numeroId = Number(id);
 
-        if (!inscricao) {
-            throw new Error('Inscrição não encontrada.');
-        }
-
-        const statusPermitidos = [
-            'PENDENTE',
-            'CONFIRMADA'
-        ];
-
-        if (!statusPermitidos.includes(dados.status)) {
-            throw new Error('Status informado não permitido.');
-        }
-
-        if (inscricao.status === 'CANCELADA') {
-            throw new Error('Não é possível atualizar uma inscrição cancelada.');
-        }
-
-        return await prisma.inscricao.update({
-            where: { id: Number(id) },
-            data: {
-                status: dados.status
-            },
-            include: {
-                associado: {
-                    include: { pessoa: true }
-                },
-                evento: true
-            }
-        });
+    if (!Number.isInteger(numeroId) || numeroId <= 0) {
+        throw new Error('ID da inscrição inválido.');
     }
+
+    const inscricao = await prisma.inscricao.findUnique({
+        where: { id: numeroId }
+    });
+
+    if (!inscricao) {
+        throw new Error('Inscrição não encontrada.');
+    }
+
+    const statusPermitidos = [
+        'PENDENTE',
+        'CONFIRMADA'
+    ];
+
+    if (!statusPermitidos.includes(dados.status)) {
+        throw new Error('Status informado não permitido.');
+    }
+
+    if (inscricao.status === 'CANCELADA') {
+        throw new Error('Não é possível atualizar uma inscrição cancelada.');
+    }
+
+    return await prisma.inscricao.update({
+        where: { id: numeroId },
+        data: {
+            status: dados.status
+        },
+        include: {
+            associado: {
+                include: { pessoa: true }
+            },
+            evento: true
+        }
+    });
+}
 
     // DELETE - Cancelar inscrição
     async cancelar(id) {
-        const inscricao = await prisma.inscricao.findUnique({
-            where: { id: Number(id) }
-        });
+    const numeroId = Number(id);
 
-        if (!inscricao) {
-            throw new Error('Inscrição não encontrada.');
-        }
-
-        if (inscricao.status === 'CANCELADA') {
-            throw new Error('Esta inscrição já está cancelada.');
-        }
-
-        return await prisma.inscricao.update({
-            where: { id: Number(id) },
-            data: {
-                status: 'CANCELADA'
-            }
-        });
+    if (!Number.isInteger(numeroId) || numeroId <= 0) {
+        throw new Error('ID da inscrição inválido.');
     }
+
+    const inscricao = await prisma.inscricao.findUnique({
+        where: { id: numeroId }
+    });
+
+    if (!inscricao) {
+        throw new Error('Inscrição não encontrada.');
+    }
+
+    if (inscricao.status === 'CANCELADA') {
+        throw new Error('Esta inscrição já está cancelada.');
+    }
+
+    return await prisma.inscricao.update({
+        where: { id: numeroId },
+        data: {
+            status: 'CANCELADA'
+        }
+    });
+}
 }
 
 module.exports = new InscricaoService();

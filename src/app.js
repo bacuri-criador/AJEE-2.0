@@ -32,3 +32,6 @@ app.use('/inscricoes', inscricaoRoutes);
 app.use('/eventos', eventoRoutes);
 
 module.exports = app;
+
+// Rotas de autenticação
+app.use('/auth', authRoutes);

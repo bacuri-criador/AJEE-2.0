@@ -10,7 +10,6 @@ async function cadastrarUsuario(dados) {
         : '';
 
     const senha = dados.senha;
-    const associadoId = dados.associadoId;
 
     if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
         throw new Error('Informe um e-mail válido.');
@@ -28,32 +27,6 @@ async function cadastrarUsuario(dados) {
         throw new Error('Este e-mail já está cadastrado.');
     }
 
-    let associadoIdFinal = null;
-
-    // Caso queira vincular a conta a um associado existente,
-    // o e-mail da conta deve corresponder ao e-mail do associado.
-    if (associadoId !== undefined && associadoId !== null && associadoId !== '') {
-        const id = Number(associadoId);
-
-        if (!Number.isInteger(id) || id <= 0) {
-            throw new Error('ID do associado inválido.');
-        }
-
-        const associado = await prisma.associado.findUnique({
-            where: { id },
-            include: { pessoa: true }
-        });
-
-        if (
-            !associado ||
-            associado.pessoa.email.trim().toLowerCase() !== email
-        ) {
-            throw new Error('Associado não encontrado ou e-mail não correspondente.');
-        }
-
-        associadoIdFinal = id;
-    }
-
     const senhaHash = await bcrypt.hash(senha, 10);
 
     return prisma.usuario.create({
@@ -61,7 +34,6 @@ async function cadastrarUsuario(dados) {
             email,
             senhaHash,
             tipo: 'ASSOCIADO',
-            associadoId: associadoIdFinal
         },
         select: {
             id: true,
@@ -101,7 +73,8 @@ async function login(dados) {
     const token = jwt.sign(
         {
             id: usuario.id,
-            tipo: usuario.tipo
+            tipo: usuario.tipo,
+            associadoId: usuario.associadoId
         },
         process.env.JWT_SECRET,
         { expiresIn: '8h' }

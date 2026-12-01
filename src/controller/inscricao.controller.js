@@ -1,15 +1,14 @@
-﻿
-const inscricaoService = require('../service/inscricao.service');
+﻿const inscricaoService = require('../service/inscricao.service');
 
 class InscricaoController {
 
-    // POST - Criar
+    // POST - Criar inscrição
     async criar(req, res) {
         try {
             const inscricao = await inscricaoService.criar(req.body);
 
             return res.status(201).json({
-                mensagem: 'InscriÃ§Ã£o realizada com sucesso!',
+                mensagem: 'Inscrição realizada com sucesso!',
                 dados: inscricao
             });
 
@@ -29,7 +28,7 @@ class InscricaoController {
 
         } catch (error) {
             return res.status(500).json({
-                mensagem: 'Erro ao listar inscriÃ§Ãµes.',
+                mensagem: 'Erro ao listar inscrições.',
                 erro: error.message
             });
         }
@@ -43,7 +42,10 @@ class InscricaoController {
             return res.status(200).json(inscricao);
 
         } catch (error) {
-            const status = error.message === 'InscriÃ§Ã£o nÃ£o encontrada.' ? 404 : 400;
+            const status =
+                error.message === 'Inscrição não encontrada.'
+                    ? 404
+                    : 400;
 
             return res.status(status).json({
                 mensagem: error.message
@@ -60,12 +62,15 @@ class InscricaoController {
             );
 
             return res.status(200).json({
-                mensagem: 'InscriÃ§Ã£o atualizada com sucesso!',
+                mensagem: 'Inscrição atualizada com sucesso!',
                 dados: inscricao
             });
 
         } catch (error) {
-            const status = error.message === 'Inscrição não encontrada.' ? 404 : 400;
+            const status =
+                error.message === 'Inscrição não encontrada.'
+                    ? 404
+                    : 400;
 
             return res.status(status).json({
                 mensagem: error.message
@@ -73,25 +78,29 @@ class InscricaoController {
         }
     }
 
-    // DELETE - Cancelar
-async cancelar(req, res) {
-    try {
-        const inscricao = await inscricaoService.cancelar(req.params.id);
+    // DELETE - Cancelar inscrição
+    async cancelar(req, res) {
+        try {
+            const inscricao = await inscricaoService.cancelar(
+                req.params.id
+            );
 
-        return res.status(200).json({
-            mensagem: 'Inscrição cancelada com sucesso!',
-            dados: inscricao
-        });
+            return res.status(200).json({
+                mensagem: 'Inscrição cancelada com sucesso!',
+                dados: inscricao
+            });
 
-    } catch (error) {
-        const status = error.message === 'Inscrição não encontrada.' ? 404 : 400;
+        } catch (error) {
+            const status =
+                error.message === 'Inscrição não encontrada.'
+                    ? 404
+                    : 400;
 
-        return res.status(status).json({
-            mensagem: error.message
-        });
+            return res.status(status).json({
+                mensagem: error.message
+            });
+        }
     }
-}
 }
 
 module.exports = new InscricaoController();
-

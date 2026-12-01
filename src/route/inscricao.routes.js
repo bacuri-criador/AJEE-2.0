@@ -9,31 +9,29 @@ const {
     autorizarAdmin
 } = require('../middleware/auth.middleware');
 
-// Todas as operações exigem autenticação e perfil ADMIN.
-router.use(autenticar, autorizarAdmin);
+// Todas as operações exigem autenticação.
+router.use(autenticar);
 
 // Criar inscrição
+// ADMIN e ASSOCIADO podem realizar inscrição.
 router.post('/', (req, res) =>
     inscricaoController.criar(req, res)
 );
 
-// Listar inscrições
-router.get('/', (req, res) =>
+// Operações administrativas
+router.get('/', autorizarAdmin, (req, res) =>
     inscricaoController.listar(req, res)
 );
 
-// Buscar inscrição por ID
-router.get('/:id', (req, res) =>
+router.get('/:id', autorizarAdmin, (req, res) =>
     inscricaoController.buscarPorId(req, res)
 );
 
-// Atualizar inscrição
-router.put('/:id', (req, res) =>
+router.put('/:id', autorizarAdmin, (req, res) =>
     inscricaoController.atualizar(req, res)
 );
 
-// Cancelar inscrição
-router.delete('/:id', (req, res) =>
+router.delete('/:id', autorizarAdmin, (req, res) =>
     inscricaoController.cancelar(req, res)
 );
 

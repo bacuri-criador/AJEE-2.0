@@ -10,12 +10,12 @@ const {
     autorizarAdmin
 } = require('../middleware/auth.middleware');
 
-// Consultar eventos ativos (público)
+// Consultar eventos ativos (usuário autenticado)
 router.get('/', autenticar, (req, res) =>
     eventoController.listar(req, res)
 );
 
-// Buscar evento por ID (público)
+// Buscar evento por ID (usuário autenticado)
 router.get('/:id', autenticar, (req, res) =>
     eventoController.buscarPorId(req, res)
 );

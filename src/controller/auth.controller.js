@@ -29,9 +29,10 @@ async function login(req, res) {
 
 async function solicitarRecuperacao(req, res) {
     try {
-        const resultado = await authService.solicitarRecuperacaoSenha(
-            req.body.email
-        );
+        const resultado =
+            await authService.solicitarRecuperacaoSenha(
+                req.body.email
+            );
 
         return res.status(200).json(resultado);
     } catch (erro) {
@@ -45,10 +46,11 @@ async function redefinirSenha(req, res) {
     try {
         const { token, novaSenha } = req.body;
 
-        const resultado = await authService.redefinirSenha(
-            token,
-            novaSenha
-        );
+        const resultado =
+            await authService.redefinirSenha(
+                token,
+                novaSenha
+            );
 
         return res.status(200).json(resultado);
     } catch (erro) {

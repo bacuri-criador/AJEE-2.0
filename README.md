@@ -586,9 +586,9 @@ Projeto acadêmico desenvolvido no curso de:
 
 ### Desenvolvedores
 
-- Danilo Silva
-- João Vitor Oliveira Silva
-- Rízia Assunção Araujo
+- Danilo Silva - Eventos
+- João Vitor Oliveira Silva - Associados
+- Rízia Assunção Araujo - Inscrições
 
 ---
 

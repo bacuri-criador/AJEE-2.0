@@ -29,7 +29,7 @@ Atualmente, o sistema contempla:
 
 | Tecnologia | Utilização |
 |---|---|
-| **Node.js** | Ambiente de execução |
+| **Node.js v24.22.2** | Ambiente de execução |
 | **Express** | Construção da API REST |
 | **Prisma ORM** | Acesso e gerenciamento do banco de dados |
 | **SQLite** | Banco de dados utilizado no ambiente atual |

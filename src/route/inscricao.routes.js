@@ -1,9 +1,16 @@
-
 const express = require('express');
 
 const router = express.Router();
 
 const inscricaoController = require('../controller/inscricao.controller');
+
+const {
+    autenticar,
+    autorizarAdmin
+} = require('../middleware/auth.middleware');
+
+// Todas as operações exigem autenticação e perfil ADMIN.
+router.use(autenticar, autorizarAdmin);
 
 // Criar inscrição
 router.post('/', (req, res) =>

@@ -8,12 +8,12 @@ async function main() {
     // Criar pessoa de demonstração
     const pessoa = await prisma.pessoa.upsert({
         where: {
-            cpf: '12345678900'
+            cpf: '52998224725'
         },
         update: {},
         create: {
             nome: 'Participante Teste',
-            cpf: '12345678900',
+            cpf: '52998224725',
             email: 'participante@teste.com',
             telefone: '63999999999'
         }

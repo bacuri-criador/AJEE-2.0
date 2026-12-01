@@ -11,12 +11,12 @@ const {
 } = require('../middleware/auth.middleware');
 
 // Consultar eventos ativos (público)
-router.get('/', (req, res) =>
+router.get('/', autenticar, (req, res) =>
     eventoController.listar(req, res)
 );
 
 // Buscar evento por ID (público)
-router.get('/:id', (req, res) =>
+router.get('/:id', autenticar, (req, res) =>
     eventoController.buscarPorId(req, res)
 );
 

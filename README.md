@@ -12,7 +12,7 @@ O projeto contempla funcionalidades para autenticação, gerenciamento de associ
 
 ## Tecnologias utilizadas
 
-- **Node.js** — ambiente de execução.
+- **Node.js v24.22.2** — ambiente de execução.
 - **Express** — framework para construção da API REST.
 - **Prisma ORM** — comunicação com o banco de dados.
 - **SQLite** — banco de dados utilizado no ambiente de desenvolvimento.
@@ -113,10 +113,8 @@ Utilize uma chave secreta própria e mantenha o arquivo `.env` fora do Git.
 
 ```bash
 npx prisma generate
-```
-
-```bash
-npx prisma db push
+npx prisma migrate dev
+npx prisma db seed
 ```
 
 ### 6. Iniciar a aplicação

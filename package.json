@@ -9,7 +9,8 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "seed": "prisma db seed",
-    "dev": "nodemon src/server.js"
+    "dev": "nodemon src/server.js",
+    "admin:create": "node scripts/criar-admin.js"
   },
   "repository": {
     "type": "git",
